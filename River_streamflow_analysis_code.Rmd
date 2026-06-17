@@ -8,8 +8,6 @@ output: md_document
 The original river discharge data I received from my professor, which came from [arcticgreatrivers.org](https://arcticgreatrivers.org/discharge/), contained daily river discharge in cubic meters. I used Microsoft Excel to perform monthly aggregation of this raw data, divided each monthly aggregation by 1 billion, and multiplied each quotient by the number of seconds in each month (based on the number of days in the month). This resulted in monthly discharge values in cubic kilometers, as desired by my professor. 
 
 
-
-
 After calculating monthly discharge values in cubic kilometers, I loaded in a dataframe of the discharge values and began my analyses.
 
 ```{r, echo=FALSE}
@@ -44,4 +42,5 @@ confint(Lena_SON_linear_model)
 
 
 ```
+
 At alpha=0.05, a significant linear relationship exists between Lena river's discharge and the year for the DJF, MAM, and SON seasons. The linear relationship is not significant for the JJA season. 
