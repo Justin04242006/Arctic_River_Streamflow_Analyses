@@ -1,0 +1,56 @@
+---
+title: "README"
+author: "Justin Peabody"
+date: "2026-06-17"
+output: md_document
+---
+
+Welcome to the repository for my Arctic river streamflow analyses! This was the second of two projects I worked on for my ENVS 391: Environmental Research class during the Spring 2026 semester under the direction of Professor Debjani Ghatak in the School of Environmental Sustainability (the other project was the initial soil moisture analysis and can be found in the repository titled ENVS_391_LUREC_Research). My analyses investigated trends and anomalies in discharge, precipitation, and temperature for the Lena, Ob, Yenisei, and Kolyma river basins. 
+
+My analyses include the following simple linear regression models:
+
+* annual streamflow versus time for each river basin, separated by season: December, January, and February (DJF); March, April, and May (MAM); June, July, and August (JJA); and September, October, and November (SON). 
+
+* annual streamflow versus time for each river basin for each individual spring month (March, April, and May).
+
+
+* annual precipitation versus time for each river basin for each individual spring month, for the time domains of 1999-2020 and 1979-2022
+
+* difference between March and April snow volume versus time for each river basin, for the time domain 1999-2020
+
+My visualizations include the following 4-panel plots:
+
+* Line graphs of total annual streamflow for each river basin by season, with overlaid simple linear regression models  
+
+* Bar graphs of streamflow anomaly for each river basin by season, with overlaid 5 year centered running averages
+
+
+* Bar graphs of spring streamflow anomaly for each river basin with overlaid 5 year centered running averages
+
+
+* Line plots of March, April, and May average temperature by year for each river basin
+
+
+For the upcoming research paper published in the Hydrology journal, my analysis and findings will be synthesized with those of another student, whose project contributions focused on snow volume, in an attempt to explain the physical connections between temperature, precipitation, river discharge, and snow volume for these four Arctic rivers.
+
+
+
+
+
+
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
