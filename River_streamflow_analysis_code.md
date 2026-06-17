@@ -183,3 +183,334 @@ annual streamflow against year for each river basin, starting with Lena
 At alpha=0.05, a significant linear relationship exists between Lena
 river’s discharge and the year for the DJF, MAM, and SON seasons. The
 linear relationship is not significant for the JJA season.
+
+I then generated the same models for the Ob river.
+
+    Ob_DJF_linmod<-lm(DJF_KM3~YEAR, data=Ob_river_data)
+    summary(Ob_DJF_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = DJF_KM3 ~ YEAR, data = Ob_river_data)
+    ## 
+    ## Residuals:
+    ##      Min       1Q   Median       3Q      Max 
+    ## -10.1040  -3.9316  -0.0171   2.5810  15.1833 
+    ## 
+    ## Coefficients:
+    ##               Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept) -261.48587   44.97831  -5.814 9.89e-08 ***
+    ## YEAR           0.15177    0.02271   6.683 2.14e-09 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 5.58 on 87 degrees of freedom
+    ##   (1 observation deleted due to missingness)
+    ## Multiple R-squared:  0.3392, Adjusted R-squared:  0.3316 
+    ## F-statistic: 44.66 on 1 and 87 DF,  p-value: 2.136e-09
+
+    confint(Ob_DJF_linmod)
+
+    ##                    2.5 %       97.5 %
+    ## (Intercept) -350.8851256 -172.0866050
+    ## YEAR           0.1066331    0.1969147
+
+    Ob_MAM_linmod<-lm(MAM_KM3~YEAR, data=Ob_river_data)
+    summary(Ob_MAM_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = MAM_KM3 ~ YEAR, data = Ob_river_data)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -36.221 -12.825  -0.663   8.722  48.993 
+    ## 
+    ## Coefficients:
+    ##               Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept) -580.36249  136.92448  -4.239 5.53e-05 ***
+    ## YEAR           0.32573    0.06913   4.712 9.12e-06 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 17.04 on 88 degrees of freedom
+    ## Multiple R-squared:  0.2015, Adjusted R-squared:  0.1924 
+    ## F-statistic:  22.2 on 1 and 88 DF,  p-value: 9.122e-06
+
+    confint(Ob_MAM_linmod)
+
+    ##                    2.5 %       97.5 %
+    ## (Intercept) -852.4711165 -308.2538716
+    ## YEAR           0.1883433    0.4631075
+
+    Ob_JJA_linmod<-lm(JJA_KM3~YEAR, data=Ob_river_data)
+    summary(Ob_JJA_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = JJA_KM3 ~ YEAR, data = Ob_river_data)
+    ## 
+    ## Residuals:
+    ##      Min       1Q   Median       3Q      Max 
+    ## -105.080  -29.235   -0.655   31.554  107.385 
+    ## 
+    ## Coefficients:
+    ##             Estimate Std. Error t value Pr(>|t|)
+    ## (Intercept) 462.2382   341.2195   1.355    0.179
+    ## YEAR         -0.1220     0.1723  -0.708    0.481
+    ## 
+    ## Residual standard error: 42.46 on 88 degrees of freedom
+    ## Multiple R-squared:  0.00567,    Adjusted R-squared:  -0.005629 
+    ## F-statistic: 0.5018 on 1 and 88 DF,  p-value: 0.4806
+
+    confint(Ob_JJA_linmod)
+
+    ##                    2.5 %      97.5 %
+    ## (Intercept) -215.8637634 1140.340175
+    ## YEAR          -0.4643966    0.220323
+
+    Ob_SON_linmod<-lm(SON_KM3~YEAR, data=Ob_river_data)
+    summary(Ob_SON_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = SON_KM3 ~ YEAR, data = Ob_river_data)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -39.055 -13.729  -2.708   8.341  63.850 
+    ## 
+    ## Coefficients:
+    ##              Estimate Std. Error t value Pr(>|t|)
+    ## (Intercept) 114.51273  168.58089   0.679    0.499
+    ## YEAR         -0.01716    0.08511  -0.202    0.841
+    ## 
+    ## Residual standard error: 20.98 on 88 degrees of freedom
+    ## Multiple R-squared:  0.0004619,  Adjusted R-squared:  -0.0109 
+    ## F-statistic: 0.04067 on 1 and 88 DF,  p-value: 0.8406
+
+    confint(Ob_SON_linmod)
+
+    ##                    2.5 %    97.5 %
+    ## (Intercept) -220.5063665 449.53182
+    ## YEAR          -0.1863086   0.15198
+
+For the Ob river, the linear relationship between annual discharge and
+the year was significant for DJF and MAM but was not significant for JJA
+or SON.
+
+For the Yenisei River, I needed to split the data into two dataframes
+because the time period between 1963 and 1979 contained many NA values
+for the DJF, MAM, and SON seasons and thus held an inconsistent record
+of discharge.
+
+    Yenisey_dataset_A<-Yenisey_river_data%>%
+    filter(YEAR <= 1962)
+    Yenisey_dataset_B<-Yenisey_river_data%>%
+    filter(YEAR >= 1980)
+
+    Yenisey_DJF_A_linmod<-lm(DJF_KM3~YEAR, data=Yenisey_dataset_A)
+    summary(Yenisey_DJF_A_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = DJF_KM3 ~ YEAR, data = Yenisey_dataset_A)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -5.1193 -1.8201  0.1863  2.0150  4.5436 
+    ## 
+    ## Coefficients:
+    ##              Estimate Std. Error t value Pr(>|t|)
+    ## (Intercept) 187.83965  126.67874   1.483    0.151
+    ## YEAR         -0.07743    0.06500  -1.191    0.245
+    ## 
+    ## Residual standard error: 2.631 on 25 degrees of freedom
+    ## Multiple R-squared:  0.05372,    Adjusted R-squared:  0.01587 
+    ## F-statistic: 1.419 on 1 and 25 DF,  p-value: 0.2447
+
+    confint(Yenisey_DJF_A_linmod)
+
+    ##                  2.5 %       97.5 %
+    ## (Intercept) -73.060092 448.73939896
+    ## YEAR         -0.211294   0.05643067
+
+    Yenisey_DJF_B_linmod<-lm(DJF_KM3~YEAR, data=Yenisey_dataset_B)
+    summary(Yenisey_DJF_B_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = DJF_KM3 ~ YEAR, data = Yenisey_dataset_B)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -19.108  -5.066   1.009   5.402  18.725 
+    ## 
+    ## Coefficients:
+    ##               Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept) -811.19717  200.01143  -4.056 0.000201 ***
+    ## YEAR           0.43988    0.09988   4.404  6.7e-05 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 8.993 on 44 degrees of freedom
+    ## Multiple R-squared:  0.306,  Adjusted R-squared:  0.2902 
+    ## F-statistic:  19.4 on 1 and 44 DF,  p-value: 6.701e-05
+
+    confint(Yenisey_DJF_B_linmod)
+
+    ##                     2.5 %       97.5 %
+    ## (Intercept) -1214.2937274 -408.1006072
+    ## YEAR            0.2385863    0.6411708
+
+    Yenisey_MAM_A_linmod<-lm(MAM_KM3~YEAR, data=Yenisey_dataset_A)
+    summary(Yenisey_MAM_A_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = MAM_KM3 ~ YEAR, data = Yenisey_dataset_A)
+    ## 
+    ## Residuals:
+    ##    Min     1Q Median     3Q    Max 
+    ## -70.75 -29.02 -14.11  24.63  73.48 
+    ## 
+    ## Coefficients:
+    ##              Estimate Std. Error t value Pr(>|t|)  
+    ## (Intercept) 3714.6743  1856.8177   2.001   0.0564 .
+    ## YEAR          -1.8551     0.9527  -1.947   0.0628 .
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 38.56 on 25 degrees of freedom
+    ## Multiple R-squared:  0.1317, Adjusted R-squared:  0.09697 
+    ## F-statistic: 3.792 on 1 and 25 DF,  p-value: 0.06282
+
+    confint(Yenisey_MAM_A_linmod)
+
+    ##                   2.5 %       97.5 %
+    ## (Intercept) -109.513443 7538.8620342
+    ## YEAR          -3.817261    0.1069636
+
+    Yenisey_MAM_B_linmod<-lm(MAM_KM3~YEAR, data=Yenisey_dataset_B)
+    summary(Yenisey_MAM_B_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = MAM_KM3 ~ YEAR, data = Yenisey_dataset_B)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -59.690 -32.785  -1.962  20.040 125.533 
+    ## 
+    ## Coefficients:
+    ##               Estimate Std. Error t value Pr(>|t|)  
+    ## (Intercept) -1835.9899   960.6222  -1.911   0.0625 .
+    ## YEAR            0.9853     0.4797   2.054   0.0460 *
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 43.19 on 44 degrees of freedom
+    ## Multiple R-squared:  0.08749,    Adjusted R-squared:  0.06675 
+    ## F-statistic: 4.218 on 1 and 44 DF,  p-value: 0.04596
+
+    confint(Yenisey_MAM_B_linmod)
+
+    ##                     2.5 %     97.5 %
+    ## (Intercept) -3.771997e+03 100.017029
+    ## YEAR         1.847844e-02   1.952026
+
+    Yenisey_JJA_linmod<-lm(JJA_KM3~YEAR, data=Yenisey_river_data)
+    summary(Yenisey_JJA_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = JJA_KM3 ~ YEAR, data = Yenisey_river_data)
+    ## 
+    ## Residuals:
+    ##      Min       1Q   Median       3Q      Max 
+    ## -131.636  -20.545   -0.106   29.126  107.696 
+    ## 
+    ## Coefficients:
+    ##              Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept) 1904.8171   372.2933   5.116 1.81e-06 ***
+    ## YEAR          -0.8026     0.1880  -4.270 4.93e-05 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 46.33 on 88 degrees of freedom
+    ## Multiple R-squared:  0.1716, Adjusted R-squared:  0.1622 
+    ## F-statistic: 18.23 on 1 and 88 DF,  p-value: 4.926e-05
+
+    confint(Yenisey_JJA_linmod)
+
+    ##                   2.5 %       97.5 %
+    ## (Intercept) 1164.962279 2644.6718325
+    ## YEAR          -1.176108   -0.4290331
+
+    Yenisey_SON_A_linmod<-lm(SON_KM3~YEAR, data=Yenisey_dataset_A)
+    summary(Yenisey_SON_A_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = SON_KM3 ~ YEAR, data = Yenisey_dataset_A)
+    ## 
+    ## Residuals:
+    ##      Min       1Q   Median       3Q      Max 
+    ## -16.8846  -6.3827  -0.6917   5.6270  30.7319 
+    ## 
+    ## Coefficients:
+    ##             Estimate Std. Error t value Pr(>|t|)  
+    ## (Intercept) 975.0859   473.3794   2.060   0.0500 *
+    ## YEAR         -0.4482     0.2429  -1.845   0.0768 .
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 9.83 on 25 degrees of freedom
+    ## Multiple R-squared:  0.1199, Adjusted R-squared:  0.08469 
+    ## F-statistic: 3.406 on 1 and 25 DF,  p-value: 0.07685
+
+    confint(Yenisey_SON_A_linmod)
+
+    ##                  2.5 %       97.5 %
+    ## (Intercept)  0.1427758 1.950029e+03
+    ## YEAR        -0.9484532 5.199358e-02
+
+    Yenisey_SON_B_linmod<-lm(SON_KM3~YEAR, data=Yenisey_dataset_B)
+    summary(Yenisey_SON_B_linmod)
+
+    ## 
+    ## Call:
+    ## lm(formula = SON_KM3 ~ YEAR, data = Yenisey_dataset_B)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -47.169 -10.032  -0.072  13.313  33.679 
+    ## 
+    ## Coefficients:
+    ##               Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept) -2062.7707   417.3965  -4.942 1.17e-05 ***
+    ## YEAR            1.0869     0.2084   5.215 4.73e-06 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 18.77 on 44 degrees of freedom
+    ## Multiple R-squared:  0.382,  Adjusted R-squared:  0.3679 
+    ## F-statistic: 27.19 on 1 and 44 DF,  p-value: 4.729e-06
+
+    confint(Yenisey_SON_B_linmod)
+
+    ##                     2.5 %       97.5 %
+    ## (Intercept) -2903.9779965 -1221.563363
+    ## YEAR            0.6668639     1.507003
+
+Of the 7 discharge vs year trends investigated for the Yenisei river,
+the following trends were statistically significant compared to the
+horizontal line at the mean of Yenisei’s annual discharge:
+
+- DJF, for the 1980-2025 time interval
+
+- MAM, for the 1980-2025 time interval
+
+- JJA
+
+- SON, for the 1980-2025 time interval
