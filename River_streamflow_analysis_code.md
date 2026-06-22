@@ -1614,8 +1614,8 @@ and JJA anomaly trends are less clear.
 
 Since winter and spring linear streamflow trends were consistently
 positive and significant (with the exception of Kolyma’s spring
-streamflow trends), Dr. Ghatak and I decided to only showcase the winter
-and spring anomaly plots in the paper.
+streamflow trends), My professor and I decided to only showcase the
+winter and spring anomaly plots in the paper.
 
 Generating the spring (MAM) 4-panel anomaly plots, faceted by river:
 
@@ -1783,7 +1783,7 @@ Generating the winter (DJF) streamflow anomaly plots, faceted by river:
 
 ## Precipitation anomaly visualization
 
-Dr. Ghatak then sent me annual preciptiation data (in millimeters) for
+My professor then sent me annual preciptiation data (in millimeters) for
 each river. I am unsure of the source of the data, but it was not from
 the same site as the discharge data. The precipitation data spans the
 period from 1940-2025, inclusive.
@@ -2022,8 +2022,8 @@ Making the MAM precipitation anomaly plot:
     MAM_precip_anomaly_plot
 
 Finally, I generated line graphs of spring temperature data (in degrees
-C) for each river. I did this using daily temperature data sent by
-Dr. Ghatak and averaging the data by month across each year in Excel,
+C) for each river. I did this using daily temperature data sent by my
+professor and averaging the data by month across each year in Excel,
 then plotting the monthly averages as separate lines.
 
     Spring_temperature_data<-read_csv("~/Desktop/Ghatak_research_project/River project work/Temperature data/MAM_temperature_data.csv")
